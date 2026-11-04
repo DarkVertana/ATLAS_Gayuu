@@ -5,6 +5,7 @@ import Image from "next/image";
 import Reveal from "../../components/Reveal";
 import SectionHeader from "../../components/ui/SectionHeader";
 import CTASection from "../../components/CTASection";
+import { startScreeningHref, type AppAddOn, type AppPlan } from "../../lib/appUrl";
 
 // What each base tier already covers, so the recommendation reads as a real
 // plan rather than just a name. Later tiers build on the earlier ones.
@@ -107,6 +108,27 @@ const volumeOptions: { value: Volume; label: string }[] = [
   { value: "medium", label: "20 – 200/month" },
   { value: "high", label: "200+/month" },
 ];
+
+// Recommender add-on keys → the app's add-on ids for the ?addons= deep link.
+const appAddOn: Record<string, AppAddOn> = {
+  mvr: "mvr-check",
+  document: "document-verification",
+  employment: "employment-verification",
+  education: "education-verification",
+  credit: "credit-check",
+  watchlist: "international-check",
+};
+
+/** Deep link that opens the app's order form with this recommendation preselected. */
+function recommendationHref(tier: string, addOns: string[]): string {
+  // The app sells tenant screening as its own package, not as an add-on.
+  if (addOns.includes("tenant")) return startScreeningHref({ plan: "tenant", reason: "tenant" });
+  const plan = tier.toLowerCase() as AppPlan;
+  return startScreeningHref({
+    plan: ["basic", "standard", "premium"].includes(plan) ? plan : undefined,
+    addons: addOns.map((a) => appAddOn[a]).filter(Boolean),
+  });
+}
 
 function recommendPackage(industry: Industry, role: Role, volume: Volume) {
   if (industry === "property") {
@@ -329,6 +351,12 @@ export default function PackageRecommenderPage() {
                 )}
 
                 <div className="mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-7">
+                  <a
+                    href={recommendationHref(rec.tier, rec.addOns)}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#3EE8BE] px-6 py-3 text-sm font-semibold text-[#01463A] transition-colors hover:bg-[#3EE8BE]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#01463A]"
+                  >
+                    Start with this package
+                  </a>
                   <a
                     href="/pricing"
                     className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#01463A] transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#01463A]"

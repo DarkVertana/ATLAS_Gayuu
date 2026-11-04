@@ -6,14 +6,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { type StaggeredItem } from "./MobileStaggeredMenu";
-import { startScreeningHref, APP_URL } from "../lib/appUrl";
+import { startScreeningHref, loginHref } from "../lib/appUrl";
 
 // GSAP-powered mobile menu — only pulled in after the user opens the menu,
 // so GSAP never ships in the initial JS for every page.
 const MobileStaggeredMenu = dynamic(() => import("./MobileStaggeredMenu"), { ssr: false });
 
 const startHref = startScreeningHref();
-const loginHref = `${APP_URL}/login`;
 
 /* Flat top-level items for the mobile staggered menu */
 const mobileMenuItems: StaggeredItem[] = [

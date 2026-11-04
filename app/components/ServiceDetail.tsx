@@ -6,6 +6,7 @@ import FeatureGrid from "./ui/FeatureGrid";
 import ServicePricing from "./ServicePricing";
 import ServiceJsonLd from "./ServiceJsonLd";
 import FcraComplianceNote from "./FcraComplianceNote";
+import { startScreeningHref } from "../lib/appUrl";
 
 export type ServiceFeature = {
   title: string;
@@ -58,7 +59,7 @@ export default function ServiceDetail({
   price,
   priceUnit = "per check",
   showPricing = true,
-  primaryCta = { label: "Start a check", href: "/contact" },
+  primaryCta = { label: "Start a check", href: startScreeningHref() },
   secondaryCta = { label: "Talk to sales", href: "/contact" },
   heroSteps,
   includedHeading,

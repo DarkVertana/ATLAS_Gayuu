@@ -2,6 +2,7 @@ import Link from "next/link";
 import Reveal from "./Reveal";
 import FcraComplianceNote from "./FcraComplianceNote";
 import { featureIcon } from "../lib/featureIcon";
+import { startScreeningHref } from "../lib/appUrl";
 
 export type ServiceTier = {
   name: string;
@@ -28,7 +29,7 @@ export const defaultTiers: ServiceTier[] = [
       "Branded PDF report",
       "Standard support",
     ],
-    href: "/contact?plan=basic",
+    href: startScreeningHref({ plan: "basic" }),
     cta: "Get started",
   },
   {
@@ -45,7 +46,7 @@ export const defaultTiers: ServiceTier[] = [
       "Priority applicant support",
     ],
     highlight: true,
-    href: "/contact?plan=standard",
+    href: startScreeningHref({ plan: "standard" }),
     cta: "Get started",
   },
   {
@@ -62,7 +63,7 @@ export const defaultTiers: ServiceTier[] = [
       "Global watchlist search",
       "Dedicated account manager",
     ],
-    href: "/contact?plan=premium",
+    href: startScreeningHref({ plan: "premium" }),
     cta: "Get started",
   },
 ];

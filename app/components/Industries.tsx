@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import SectionHeader from "./ui/SectionHeader";
+import { startScreeningHref } from "../lib/appUrl";
 
 /* The platform — built to screen at scale. Distinct from HowItWorks (the
    per-hire lifecycle) and Services (the check types): this section sells the
@@ -381,7 +382,7 @@ export default function Industries() {
             })}
 
             <a
-              href="/contact"
+              href={startScreeningHref()}
               className="group mt-8 inline-flex w-max items-center gap-2 rounded-xl bg-[#01463A] px-6 py-3 text-[14px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#058B74]"
             >
               Start screening

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import { startScreeningHref } from "../lib/appUrl";
 
 const FLIP_WORDS = ["Trust.", "Accuracy.", "Compliance."];
 const FLIP_INTERVAL = 2200; // ms per word
@@ -257,7 +258,7 @@ export default function HeroSection() {
             style={{ animationDelay: "220ms" }}
           >
             <a
-              href="/contact"
+              href={startScreeningHref()}
               className="group inline-flex items-center justify-center gap-2 rounded-xl border border-transparent bg-[#3EE8BE] px-6 py-3 text-sm font-semibold text-[#01463A] shadow-lg shadow-[#3EE8BE]/25 transition-all hover:-translate-y-0.5 hover:bg-[#5cf0cc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3EE8BE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#02120d]"
             >
               Get Started

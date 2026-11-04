@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ServiceDetail from "../components/ServiceDetail";
+import { startScreeningHref } from "../lib/appUrl";
 
 export const metadata: Metadata = {
   title: "Personal Background Check | Atlas Screening",
@@ -23,7 +24,7 @@ export default function PersonalPage() {
       path="/personal"
       image="/assets/images/personal-check.webp"
       description="Order a background check on yourself. Review your criminal, identity, and work history the way an employer or landlord would, and dispute anything that's wrong. Reports are only furnished to the person they describe, after identity verification and written authorization."
-      primaryCta={{ label: "Check my background", href: "/contact?service=personal" }}
+      primaryCta={{ label: "Check my background", href: startScreeningHref({ reason: "personal" }) }}
       secondaryCta={{ label: "How disputes work", href: "/dispute-resolution" }}
       includedHeading="The same searches, pointed at you."
       includedSubheading="Pick the searches that match what you're preparing for. Each one runs against the same sources Atlas uses for employment screening."

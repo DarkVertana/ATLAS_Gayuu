@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useCallback } from "react";
 import Reveal from "./Reveal";
+import { startScreeningHref } from "../lib/appUrl";
 
 type CTAAction = { label: string; href: string };
 
@@ -22,7 +23,7 @@ export default function CTASection({
     </>
   ),
   description = "Sign up today and get compliant, accurate background screening for your organization.",
-  primary = { label: "Get Started", href: "/contact" },
+  primary = { label: "Get Started", href: startScreeningHref() },
   secondary = { label: "Contact Sales", href: "/contact?topic=sales" },
 }: Props) {
   const cardRef = useRef<HTMLDivElement>(null);

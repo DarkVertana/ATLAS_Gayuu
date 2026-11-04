@@ -2,6 +2,7 @@
 
 import Reveal from "../components/Reveal";
 import CTASection from "../components/CTASection";
+import { startScreeningHref } from "../lib/appUrl";
 
 type Tier = {
   name: string;
@@ -29,7 +30,7 @@ const tiers: Tier[] = [
       "Standard support",
     ],
     cta: "Get started",
-    href: "/contact?plan=basic",
+    href: startScreeningHref({ plan: "basic" }),
   },
   {
     name: "Standard",
@@ -46,7 +47,7 @@ const tiers: Tier[] = [
     ],
     highlight: true,
     cta: "Get started",
-    href: "/contact?plan=standard",
+    href: startScreeningHref({ plan: "standard" }),
   },
   {
     name: "Premium",
@@ -63,7 +64,7 @@ const tiers: Tier[] = [
       "Dedicated account manager",
     ],
     cta: "Get started",
-    href: "/contact?plan=premium",
+    href: startScreeningHref({ plan: "premium" }),
   },
 ];
 
@@ -472,7 +473,7 @@ export default function PricingPage() {
           </>
         }
         description="Sign up today and get enterprise-grade background screening for your organization."
-        primary={{ label: "Get started", href: "/contact" }}
+        primary={{ label: "Get started", href: startScreeningHref() }}
         secondary={{ label: "Contact sales", href: "/contact?topic=sales" }}
       />
 

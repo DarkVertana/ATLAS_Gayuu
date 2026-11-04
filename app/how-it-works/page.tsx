@@ -3,6 +3,7 @@ import SectionHeader from "../components/ui/SectionHeader";
 import ServiceHero from "../components/ui/ServiceHero";
 import WorkflowSteps from "../components/WorkflowSteps";
 import CTASection from "../components/CTASection";
+import { startScreeningHref, signUpHref } from "../lib/appUrl";
 
 type Bullet = { text: string; icon: React.ReactNode };
 
@@ -103,7 +104,7 @@ export default function HowItWorksPage() {
           className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
           <a
-            href="/contact"
+            href={startScreeningHref()}
             className="group inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#01463A] shadow-lg shadow-black/20 transition-all hover:-translate-y-0.5 hover:bg-white/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#040d10]"
           >
             Get Started
@@ -219,7 +220,7 @@ export default function HowItWorksPage() {
           </>
         }
         description="Create an account and invite your first applicant today. No contracts, no setup fees."
-        primary={{ label: "Create account", href: "/contact" }}
+        primary={{ label: "Create account", href: signUpHref }}
         secondary={{ label: "Talk to sales", href: "/contact?topic=sales" }}
       />
     </main>

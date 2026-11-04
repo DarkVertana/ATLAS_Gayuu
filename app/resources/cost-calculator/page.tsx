@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Reveal from "../../components/Reveal";
 import SectionHeader from "../../components/ui/SectionHeader";
 import CTASection from "../../components/CTASection";
+import { startScreeningHref } from "../../lib/appUrl";
 
 type TierValue = "basic" | "standard" | "premium";
 
@@ -487,7 +488,7 @@ export default function CostCalculatorPage() {
 
                   <div className="mt-6 flex flex-col gap-2">
                     <a
-                      href="/contact"
+                      href={startScreeningHref()}
                       className="inline-flex items-center justify-center bg-[#01463A] text-white px-5 py-3 rounded-xl text-sm font-semibold hover:bg-[#058B74] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#058B74] focus-visible:ring-offset-2"
                     >
                       Get started

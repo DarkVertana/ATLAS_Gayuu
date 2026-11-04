@@ -11,8 +11,10 @@ export default function Chrome({ children }: { children: React.ReactNode }) {
   const isAdmin = pathname?.startsWith("/admin");
   // The tenant microsite ships its own header/footer for a standalone feel.
   const isTenant = pathname?.startsWith("/tenant");
+  // Developer docs ship their own GitHub-style shell (moves to docs.atlasscreening.com).
+  const isDocs = pathname === "/docs" || pathname?.startsWith("/docs/");
 
-  if (isAdmin || isTenant) return <>{children}</>;
+  if (isAdmin || isTenant || isDocs) return <>{children}</>;
 
   return (
     <>
